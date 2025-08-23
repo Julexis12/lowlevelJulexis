@@ -6,8 +6,6 @@
 #include <sys/stat.h>
 #include <unistd.h>
 #include <string.h>
-
-#include "common.h"
 #include "headers/parse.h"
 
 int output_file(int fd, struct dbheader_t *dbhdr, struct employee_t *employees) {
@@ -33,7 +31,7 @@ int output_file(int fd, struct dbheader_t *dbhdr, struct employee_t *employees) 
 		write(fd, &employees[i], sizeof(struct employee_t));
 	}
 
-	return STATUS_SUCCESS;
+	return EXIT_SUCCESS;
 
 }	
 
@@ -98,5 +96,5 @@ int create_db_header(int fd, struct dbheader_t **headerOut) {
 
 	*headerOut = header;
 
-	return STATUS_SUCCESS;
+	return EXIT_SUCCESS;
 }
